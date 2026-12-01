@@ -132,10 +132,11 @@ def sam_correction(f_values, curve_fold_change, s0):
     return f_values_adjusted
 
 
-def map_fc_to_pvalue_cutoff(x, alpha, s0, dfn, dfd, loc=0, scale=1, two_sided=False):
+def map_fc_to_pvalue_cutoff(x, alpha, fc_lim, dfn, dfd, loc=0, scale=1, two_sided=False):
     """
-    This function maps input fold changes to the respective p-values given statistic type, chosen alpha value,
-    fudge factor s0, and degrees of freedom. It is based on the SAM test with some modifications (see comments).
+    This function maps input log2 fold changes to the respective -log10 p-values given statistic type,
+    chosen alpha value, fudge factor s0, and degrees of freedom.
+    It is based on the SAM test with some modifications (see comments).
 
     Parameters
     ----------
@@ -143,8 +144,8 @@ def map_fc_to_pvalue_cutoff(x, alpha, s0, dfn, dfd, loc=0, scale=1, two_sided=Fa
         log2 fold change values
     alpha : float
         alpha threshold limit asymptote (y). Between 0 and 1.
-    s0 : float
-        fudge factor, which determines the transition between both fold-change and p-value asymptotes.
+    fc_lim : float
+        fold-change limit asymptote (x) in log2.
     dfn : int
         degrees of freedom of nominator for the f-distribution.
     dfd : int
@@ -158,65 +159,41 @@ def map_fc_to_pvalue_cutoff(x, alpha, s0, dfn, dfd, loc=0, scale=1, two_sided=Fa
 
     Returns
     -------
-    y : pd.Series
-        p-value cutoffs for each input log2-fold change x-value.
+    y : np.array
+        -log10 p-value cutoffs for each input log2-fold change x-value.
 
     Comments
     --------
     Adapted from:
     https://analyticalsciencejournals.onlinelibrary.wiley.com/doi/10.1002/pmic.201600132
-    R Code in the supplement
-    FPB addition: use the f_distribution for calculation of a f-statistic under assumption F = T**2 for two group analysis
+    with R Code in the supplement.
+    FPB addition 1: use the f_distribution for calculation of a f-statistic under assumption F = T**2 for two group analysis.
+    FPB addition 2: the function was simplified starting from version 0.7.0.
     """
-    if (len(x) == 0) or type(pd.Series([0])) is not pd.Series:
-        raise ValueError(f'Fold change array needs to be a pd.Series object with at least 1 value.')
+    # define input and output
     if not 0 <= alpha <= 1:
         raise ValueError(f'Alpha value must be between 0 and 1, but it was {alpha}.')
-    # Using the F = T**2 equality for 2 groups (max vs. min plateau infinity argument), SAM analysis can be performed with f-distribution
-    if two_sided:
-        alpha_lim = np.sqrt(f_distribution.ppf(1 - (alpha / 2), dfn=dfn, dfd=dfd, loc=loc, scale=scale))
-    else:
-        alpha_lim = np.sqrt(f_distribution.ppf(1 - alpha, dfn=dfn, dfd=dfd, loc=loc, scale=scale))
+    x = np.asarray(x, dtype='float')
+    y = np.empty_like(x, dtype='float')
 
-    # New positional limits with s0
-    pos_lim = alpha_lim * s0
-    neg_lim = -alpha_lim * s0
+    # find the mid area that is np.inf by definition
+    mid = abs(x) <= abs(fc_lim)
+    y[mid] = np.inf
 
-    # Mask with 0 edge case
-    pos = x > pos_lim
-    neg = x < neg_lim
-    if pos_lim == neg_lim:
-        pos = x >= pos_lim
+    # Using the F = T**2 equality for 2 groups (max vs. min plateau infinity argument), SAM analysis can be performed with f-distribution.
+    t_critical = np.sqrt(f_distribution.ppf(1 - alpha/(1+int(two_sided)), dfn=dfn, dfd=dfd, loc=loc, scale=scale))
 
-    # Calculate the fudge-modified values
-    x_pos = x[pos]
-    x_neg = x[neg]
-    x_none = x[(~pos) & (~neg)]
+    # Calculate x_prime: critical t_value(alpha) * relative distance to the fc_boundary
+    # There are two equivalent writings:
+    # rel_distance = abs(x[~mid]) / (abs(x[~mid]) - abs(fc_lim))
+    # rel_distance = 1 / (1 - abs(fc_lim) / abs(x[~mid]))
+    rel_distance = 1 / (1 - abs(fc_lim) / abs(x[~mid]))
+    x_prime = t_critical * rel_distance
 
-    d_pos = x_pos / alpha_lim - s0
-    d_pos = (s0 / d_pos)
-    d_pos = alpha_lim * (1 + d_pos)
-
-    d_neg = x_neg / (-alpha_lim) - s0
-    d_neg = (s0 / d_neg)
-    d_neg = alpha_lim * (1 + d_neg)
-
-    # Calculate to p-values.
-    # Revert to F-test with F = T**2
-    # Log survival function to have more accurate p value calculations: - np.log10[(1 - dist.cdf(x, dfn, dfd))]
-    y_pos = - f_distribution.logsf(d_pos**2, dfn=dfn, dfd=dfd, loc=loc, scale=scale) * np.log10(np.e)
-    y_neg = - f_distribution.logsf(d_neg**2, dfn=dfn, dfd=dfd, loc=loc, scale=scale) * np.log10(np.e)
-    if two_sided:
-        # Two sided p values are multiplied by two: - np.log10[(1 - dist.cdf(x, deg)) * 2]
-        y_pos -= np.log10(2)
-        y_neg -= np.log10(2)
-
-    # Combine arrays for output and ensure non-negative values and convert nan to max_prob as its the least likely (for the 0 edge case for d_p/n)
-    y_none = np.full(shape=len(x_none), fill_value=np.inf)
-    y = pd.concat([pd.Series(y_neg, index=x_neg.index), pd.Series(y_none, index=x_none.index), pd.Series(y_pos, index=x_pos.index)])
-    y = y.clip(lower=0, upper=None)
-    y = y.replace(np.nan, max(y))
-    return y[x.index]
+    # transform x_prime back to -log10 probability and constrain output
+    y[~mid] = - f_distribution.logsf(x_prime**2, dfn=dfn, dfd=dfd, loc=loc, scale=scale) * np.log10(np.e) - np.log10(1+int(two_sided))
+    y = np.clip(y, a_min=0, a_max=None)
+    return y
 
 
 def correct_pvalues(pvalues, alpha=0.01, method='fdr_bh'):

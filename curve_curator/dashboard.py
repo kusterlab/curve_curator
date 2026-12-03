@@ -353,7 +353,7 @@ def get_js_visibility_toggle_code():
 
         // Function to compute the product of p1 and p2
         function is_within_limits(value, limit) {
-            return (value >= limit[0]) && (value <= limit[1]);
+            return ((value >= limit[0]) && (value <= limit[1])) || isNaN(value);
         }
 
         // Select data to show

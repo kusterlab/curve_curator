@@ -1,7 +1,7 @@
 # data_simulator.py
 # Simulates random curves given the H0 is True meaning that x & y are independent.
 #
-# Florian P. Bayer - 2025
+# Florian P. Bayer - 2026
 #
 
 import numpy as np
@@ -130,7 +130,7 @@ def simulate_decoys(n_decoys, cols, empirical_noise):
 
     # Clip Values to be in a good range
     decoys_df = decoys_df.clip(lower=1/1000, upper=1000)
-    decoys_df.reset_index(inplace=True)
+    decoys_df = decoys_df.reset_index()
     return decoys_df
 
 

@@ -1,15 +1,29 @@
-2025-05-23 16:27:40,244 - INFO -  * Executing CurveCurator pipeline version 0.6.
-2025-05-23 16:27:40,244 - INFO -  * Reading parameter file of experiment.
-2025-05-23 16:27:40,306 - INFO -  * Loading data file ./evidence.txt.
-2025-05-23 16:27:41,923 - INFO -  * 64 curves were removed because of >4 missing value(s).
-2025-05-23 16:27:43,697 - INFO -  * The following imputation value was used to fill NaNs: 6329.66
-2025-05-23 16:27:43,697 - INFO -  * 74 curves were removed because of >4 imputed value(s).
-2025-05-23 16:27:43,791 - INFO -  * The following normalization factors were applied:
-2025-05-23 16:27:43,791 - INFO -    {'Raw 1': 0.58, 'Raw 2': 0.13, 'Raw 3': 0.2, 'Raw 4': -0.6, 'Raw 5': -0.31, 'Raw 6': 0.19, 'Raw 7': 0.24, 'Raw 8': -0.19, 'Raw 9': -0.08, 'Raw 10': -0.14}
-2025-05-23 16:27:43,829 - INFO -  * 0 curves were removed because they had no valid control value(s).
-2025-05-23 16:27:43,838 - INFO -  * Fitting curves parameters by standard OLS with 5 cores:
-2025-05-23 16:30:27,282 - INFO -  * Fitting curves parameters done !
-2025-05-23 16:30:27,282 - INFO -  * Calculate Relevance Score and apply SAM user thresholds:
-2025-05-23 16:30:27,297 - INFO -    alpha=0.05, fc_lim=0.45, s0=0.2141
-2025-05-23 16:30:30,594 - INFO -  * Rendering interactive dashboard using webgl backend ...
-2025-05-23 16:30:32,446 - INFO -  * Dashboard successfully rendered.
+2026-12-04 12:55:09,352 - INFO -  * Executing CurveCurator pipeline version 0.7.0.
+2026-12-04 12:55:09,352 - INFO -  * Reading parameter file of experiment.
+2026-12-04 12:55:09,352 - INFO -  * Loading data file: ./evidence.txt.
+2026-12-04 12:55:09,352 - INFO -  * Parser mode: (PEPTIDE, TMT, MAXQUANT).
+2026-12-04 12:55:09,534 - INFO -  * 64 curves were removed because of >4 missing value(s).
+2026-12-04 12:55:09,834 - INFO -  * The following imputation value was used to fill NaNs: 6329.66
+2026-12-04 12:55:09,834 - INFO -  * 74 curves were removed because of >4 imputed value(s).
+2026-12-04 12:55:09,840 - INFO -  * The following normalization factors were applied:
+2026-12-04 12:55:09,840 - INFO -    {'Raw 1': 0.58, 'Raw 2': 0.13, 'Raw 3': 0.2, 'Raw 4': -0.6, 'Raw 5': -0.31, 'Raw 6': 0.19, 'Raw 7': 0.24, 'Raw 8': -0.19, 'Raw 9': -0.08, 'Raw 10': -0.14}
+2026-12-04 12:55:09,842 - INFO -  * 0 curves were removed because they had no valid control value(s).
+2026-12-04 12:55:09,843 - INFO -  * Fitting curves parameters by standard OLS with 5 cores:
+2026-12-04 12:55:34,520 - INFO -  * Fitting curves parameters done !
+2026-12-04 12:55:34,520 - INFO -  * Calculate Relevance Score and apply SAM user thresholds:
+2026-12-04 12:55:34,521 - INFO -    alpha=0.05, fc_lim=0.45, s0=0.2141
+2026-12-04 12:55:34,585 - INFO -    down=111, up=9, not=3932 curves classified.
+2026-12-04 12:55:34,586 - INFO -  * MAD-Analysis:
+2026-12-04 12:55:37,455 - INFO -  * MAD-Analysis found the following median absolute deviations:
+2026-12-04 12:55:37,455 - INFO -    ['MAD 1: 0.05', 'MAD 2: 0.05', 'MAD 3: 0.07', 'MAD 4: 0.11', 'MAD 5: 0.06', 'MAD 6: 0.09', 'MAD 7: 0.09', 'MAD 8: 0.05', 'MAD 9: 0.04', 'MAD 10: 0.05']
+2026-12-04 12:55:37,455 - INFO -  * Estimating noise distribution based on target curves.
+2026-12-04 12:55:37,604 - INFO -  * Simulating 12157 decoys based on target noise distribution:
+2026-12-04 12:55:37,829 - INFO -  * Decoy simulation done.
+2026-12-04 12:55:37,832 - INFO -  * Fitting decoy parameters by standard OLS with 5 cores:
+2026-12-04 12:56:02,779 - INFO -  * Fitting decoy parameters done !
+2026-12-04 12:56:02,780 - INFO -  * Calculate Relevance Score and apply SAM user thresholds:
+2026-12-04 12:56:02,780 - INFO -    alpha=0.05, fc_lim=0.45, s0=0.2141
+2026-12-04 12:56:02,806 - INFO -    down=7, up=1, not=5079 curves classified.
+2026-12-04 12:56:02,829 - INFO -  * Estimated FDR for given user threshold is: 0.07438
+2026-12-04 12:56:03,575 - INFO -  * Rendering interactive dashboard using webgl backend ...
+2026-12-04 12:56:03,857 - INFO -  * Dashboard successfully rendered.

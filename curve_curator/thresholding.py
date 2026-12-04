@@ -1,7 +1,7 @@
 # thresholding.py
 # Apply SAM 2D thresholds to the dose-response curves to identify significant curves.
 #
-# Florian P. Bayer - 2025
+# Florian P. Bayer - 2026
 #
 
 from scipy.stats import f as f_distribution
@@ -465,7 +465,7 @@ def estimate_qvalues(target_df, decoy_df, config):
     df_combined = calculate_qvalue(df_combined, sort_cols=list(sort_cols.keys()), sort_ascendings=list(sort_cols.values()), decoy_col='Decoy', q_col_name='Curve q_Value')
     target_df['Curve q_Value'] = df_combined.loc[target_df.index, 'Curve q_Value']
     decoy_df['Curve q_Value'] = df_combined.loc[decoy_df.index, 'Curve q_Value']
-    decoy_df.reset_index(inplace=True)
+    decoy_df = decoy_df.reset_index()
 
 
 def estimate_fdr(target_df, decoy_df, config):

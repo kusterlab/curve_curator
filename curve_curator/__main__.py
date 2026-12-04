@@ -7,7 +7,7 @@
 # usage:
 # python -m curve_curator [-h] [-r [RANDOM]] [-b] <PARAM PATH>
 #
-# Florian P. Bayer - 2025
+# Florian P. Bayer - 2026
 #
 
 from pathlib import Path

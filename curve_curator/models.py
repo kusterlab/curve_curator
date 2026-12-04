@@ -1,7 +1,7 @@
 # models.py
 # Logistic & Mean Model classes
 #
-# Florian P. Bayer - 2025
+# Florian P. Bayer - 2026
 #
 
 

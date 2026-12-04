@@ -1,13 +1,30 @@
-2025-05-23 16:33:40,467 - INFO -  * Executing CurveCurator pipeline version 0.6.
-2025-05-23 16:33:40,467 - INFO -  * Reading parameter file of experiment.
-2025-05-23 16:33:40,530 - INFO -  * Loading data file ./dose_responses_40.0.tsv.
-2025-05-23 16:33:40,609 - INFO -  * 9 curves were removed because of >4 missing value(s).
-2025-05-23 16:33:40,624 - INFO -  * 0 curves were removed because they had no valid control value(s).
-2025-05-23 16:33:40,624 - INFO -  * Fit will use interpolation X values:
-2025-05-23 16:33:40,624 - INFO -    [-8.92, -8.77, -8.62, -8.46, -8.31, -8.16, -8.01, -7.87, -7.72, -7.57, -7.41, -7.26, -7.11, -6.95, -6.8, -6.65, -6.51, -6.36, -6.21, -6.06, -5.92, -5.76, -5.6, -5.45, -5.3, -5.15, -5.0, -4.85, -4.7, -4.55, -4.4]
-2025-05-23 16:33:40,624 - INFO -  * Fitting curves parameters by standard OLS with 5 cores:
-2025-05-23 16:34:06,992 - INFO -  * Fitting curves parameters done !
-2025-05-23 16:34:06,992 - INFO -  * Calculate Relevance Score and apply SAM user thresholds:
-2025-05-23 16:34:06,992 - INFO -    alpha=0.05, fc_lim=0.3, s0=0.1692
-2025-05-23 16:34:07,197 - INFO -  * Rendering interactive dashboard using webgl backend ...
-2025-05-23 16:34:08,405 - INFO -  * Dashboard successfully rendered.
+2026-12-04 12:13:42,987 - INFO -  * Executing CurveCurator pipeline version 0.7.0.
+2026-12-04 12:13:42,987 - INFO -  * Reading parameter file of experiment.
+2026-12-04 12:13:42,988 - INFO -  * Loading data file: ./dose_responses_40.0.tsv.
+2026-12-04 12:13:42,988 - INFO -  * Parser mode: (OTHER, OTHER, OTHER).
+2026-12-04 12:13:43,000 - INFO -  * 9 curves were removed because of >4 missing value(s).
+2026-12-04 12:13:43,001 - INFO -  * 0 curves were removed because they had no valid control value(s).
+2026-12-04 12:13:43,002 - INFO -  * Fit will use interpolation X values:
+2026-12-04 12:13:43,002 - INFO -    [-8.92, -8.77, -8.62, -8.46, -8.31, -8.16, -8.01, -7.87, -7.72, -7.57, -7.41, -7.26, -7.11, -6.95, -6.8, -6.65, -6.51, -6.36, -6.21, -6.06, -5.92, -5.76, -5.6, -5.45, -5.3, -5.15, -5.0, -4.85, -4.7, -4.55, -4.4]
+2026-12-04 12:13:43,002 - INFO -  * Fitting curves parameters by standard OLS with 5 cores:
+2026-12-04 12:13:46,802 - INFO -  * Fitting curves parameters done !
+2026-12-04 12:13:46,802 - INFO -  * Calculate Relevance Score and apply SAM user thresholds:
+2026-12-04 12:13:46,803 - INFO -    alpha=0.05, fc_lim=0.3, s0=0.1692
+2026-12-04 12:13:46,809 - INFO -    down=536, up=3, not=491 curves classified.
+2026-12-04 12:13:46,809 - INFO -  * MAD-Analysis:
+2026-12-04 12:13:48,066 - INFO -  * MAD-Analysis found the following median absolute deviations:
+2026-12-04 12:13:48,066 - INFO -    ['MAD 0: 0.05', 'MAD 1: 0.03', 'MAD 2: 0.03', 'MAD 3: 0.02', 'MAD 4: 0.02', 'MAD 5: 0.03', 'MAD 6: 0.03', 'MAD 7: 0.02', 'MAD 8: 0.03', 'MAD 9: 0.03', 'MAD 10: 0.03', 'MAD 11: 0.03', 'MAD 12: 0.02', 'MAD 13: 0.03', 'MAD 14: 0.03', 'MAD 15: 0.03', 'MAD 16: 0.02']
+2026-12-04 12:13:48,066 - INFO -  * Estimating noise distribution based on target curves.
+2026-12-04 12:13:48,081 - WARNING - [93m * Less then 10k decoys may result in inaccurate FDR estimations. Consider increasing the decoy_ratio parameter.[0m
+2026-12-04 12:13:48,081 - INFO -  * Simulating 1211 decoys based on target noise distribution:
+2026-12-04 12:13:48,104 - INFO -  * Decoy simulation done.
+2026-12-04 12:13:48,107 - INFO -  * Fit will use interpolation X values:
+2026-12-04 12:13:48,107 - INFO -    [-8.92, -8.77, -8.62, -8.46, -8.31, -8.16, -8.01, -7.87, -7.72, -7.57, -7.41, -7.26, -7.11, -6.95, -6.8, -6.65, -6.51, -6.36, -6.21, -6.06, -5.92, -5.76, -5.6, -5.45, -5.3, -5.15, -5.0, -4.85, -4.7, -4.55, -4.4]
+2026-12-04 12:13:48,107 - INFO -  * Fitting decoy parameters by standard OLS with 5 cores:
+2026-12-04 12:13:51,737 - INFO -  * Fitting decoy parameters done !
+2026-12-04 12:13:51,737 - INFO -  * Calculate Relevance Score and apply SAM user thresholds:
+2026-12-04 12:13:51,738 - INFO -    alpha=0.05, fc_lim=0.3, s0=0.1692
+2026-12-04 12:13:51,742 - INFO -    down=0, up=0, not=948 curves classified.
+2026-12-04 12:13:51,748 - INFO -  * Estimated FDR for given user threshold is: 0.001852
+2026-12-04 12:13:51,822 - INFO -  * Rendering interactive dashboard using webgl backend ...
+2026-12-04 12:13:51,996 - INFO -  * Dashboard successfully rendered.

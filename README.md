@@ -5,7 +5,7 @@
 [![Static Badge](https://img.shields.io/badge/short_summary-Wiley-6E0B2F?link=https%3A%2F%2Fanalyticalscience.wiley.com%2Fcontent%2Farticle-do%2Fstatistical-analysis-dose-response-curves)](https://analyticalscience.wiley.com/content/article-do/statistical-analysis-dose-response-curves)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.8399823.svg)](https://doi.org/10.5281/zenodo.8399823)
 [![PyPI version](https://badge.fury.io/py/curve-curator.svg)](https://badge.fury.io/py/curve-curator)
-![Python versions](https://img.shields.io/badge/python-3.11%20|%203.12%20|%203.13-green)
+![Python versions](https://img.shields.io/badge/python-3.11%20|%203.12%20|%203.13%20|%203.14%20|%203.15-green)
 
 
 # CurveCurator
@@ -38,7 +38,7 @@ If you have anaconda already installed on your computer, you can move to step 2.
 #### 2. Install a new environment for CurveCurator in the shell.
 Open the "Anaconda Prompt" program. Installation of the environment is only required once. Type the following command into the shell:
 ```sh
-(base)$ conda create -n CurveCuratorEnv pip python=3.12
+(base)$ conda create -n CurveCuratorEnv pip python=3.14
 ```
 This will create a new environment with the name CurveCuratorEnv. In this environment, it will install the "pip" software and python version 3.12. It will ask you to confirm the installation of some packages for pip. If you have an environment with the same name already created or you prefer a different name, you must either delete it or create an environment with a different name. Please remember the name of the environment. For more information, see the anaconda documentation.
 

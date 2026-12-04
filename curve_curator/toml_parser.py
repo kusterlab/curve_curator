@@ -1,7 +1,7 @@
 # toml_parser.py
 # Functions related to the CurveCurator config and parsing .toml files.
 #
-# Florian P. Bayer - 2025
+# Florian P. Bayer - 2026
 #
 
 import os

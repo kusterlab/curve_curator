@@ -1,7 +1,7 @@
 # user_interface.py
 # Functions related to cmd line outputs for better interaction with the user.
 #
-# Florian P. Bayer - 2025
+# Florian P. Bayer - 2026
 #
 
 import os
@@ -80,7 +80,7 @@ def welcome():
                  #                                   #
                   #########                 #########
 
-                                               Florian P. Bayer - 2025
+                                               Florian P. Bayer - 2026
 
     Please cite CurveCurator: 10.1038/s41467-023-43696-z"""
     print(TerminalFormatting.OKCYAN + msg + TerminalFormatting.ENDC, end='\n\n')

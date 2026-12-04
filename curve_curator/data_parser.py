@@ -1,7 +1,7 @@
 # data_parser.py
 # Functions for harmonizing all sorts of input when reading in user data.
 #
-# Florian P. Bayer - 2025
+# Florian P. Bayer - 2026
 #
 
 import numpy as np
@@ -65,7 +65,7 @@ def clean_rows(df):
         df = df[~df['Contaminant']]
     if 'Decoy' in df.columns:
         df = df[~df['Decoy']]
-    df.reset_index(drop=True, inplace=True)
+    df = df.reset_index(drop=True)
     return df
 
 
@@ -127,7 +127,7 @@ def aggregate_duplicates(df, keys, sum_cols=[], first_cols=[], max_cols=[], min_
 
     # Resort the columns
     df = new_df[['N duplicates'] + first_cols + concat_cols + max_cols + min_cols + sum_cols]
-    df.reset_index(inplace=True)
+    df = df.reset_index()
     return df
 
 

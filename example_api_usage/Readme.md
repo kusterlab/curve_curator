@@ -9,7 +9,7 @@ Below, we provide an incomplete list of functions that you may find useful.
 # API
 
 
-### Import CurveCurator as package: 
+### Import CurveCurator as package:
 
 ```python
 import curve_curator
@@ -56,7 +56,7 @@ from curve_curator import thresholding
 
 thresholding.get_s0(fc_lim, alpha, dfn, dfd, loc=0, scale=1, two_sided=False)
 thresholding.get_fclim(s0, alpha, dfn, dfd, loc=0, scale=1, two_sided=False)
-thresholding.map_fc_to_pvalue_cutoff(x, alpha, s0, dfn, dfd, loc=0, scale=1, two_sided=False)
+thresholding.map_fc_to_pvalue_cutoff(x, alpha, fc_lim, dfn, dfd, loc=0, scale=1, two_sided=False)
 thresholding.correct_pvalues(pvalues, alpha=0.01, method='fdr_bh')
 thresholding.sam_correction(f_values, curve_fold_change, s0)
 thresholding.calculate_qvalue(df, sort_cols, sort_ascendings, decoy_col, q_col_name='Curve q-value')

@@ -208,7 +208,7 @@ class TestFCLim:
 
 
 class TestFCtoPValueMap:
-    fc_values = pd.Series([-np.inf, -2, -1, 0, 1, 2, np.inf])
+    fc_values = np.array([-np.inf, -2, -1, -0.5, 0, 0.5, 1, 2, np.inf])
     fc_lim = 0.5
     alpha = 0.1
     dfn = 5
@@ -216,8 +216,7 @@ class TestFCtoPValueMap:
     loc = 0.0
     scale = 1.0
     two_sided = True
-    s0 = thresholding.get_s0(fc_lim, alpha, dfn, dfd, loc, scale, two_sided)
-    p_values = thresholding.map_fc_to_pvalue_cutoff(fc_values, alpha, s0, dfn, dfd, loc, scale, two_sided).values
+    p_values = thresholding.map_fc_to_pvalue_cutoff(fc_values, alpha, fc_lim, dfn, dfd, loc, scale, two_sided)
 
     def test_symmetry(self):
         assert all(self.p_values == self.p_values[::-1])
@@ -225,13 +224,13 @@ class TestFCtoPValueMap:
     def test_alpha_lim(self):
         log_p = -np.log10(self.alpha)
         assert np.isclose(self.p_values[0], log_p)
-        assert np.isclose(self.p_values[6], log_p)
+        assert np.isclose(self.p_values[-1], log_p)
 
     def test_zero(self):
         assert self.p_values[3] == np.inf
 
     def test_all_values(self):
-        expected_p = [1., 1.80652855, 3.25318495, np.inf, 3.25318495, 1.80652855, 1.]
+        expected_p = [1., 1.80652855, 3.25318495, np.inf, np.inf, np.inf, 3.25318495, 1.80652855, 1.]
         assert all(np.isclose(expected_p, self.p_values))
 
     def test_alpha_value(self):

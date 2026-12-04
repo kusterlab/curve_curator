@@ -1,7 +1,7 @@
 # data_parser.py
 # Functions for harmonizing all sorts of input when reading in user data.
 #
-# Florian P. Bayer - 2025
+# Florian P. Bayer - 2026
 #
 
 import numpy as np
@@ -65,7 +65,7 @@ def clean_rows(df):
         df = df[~df['Contaminant']]
     if 'Decoy' in df.columns:
         df = df[~df['Decoy']]
-    df.reset_index(drop=True, inplace=True)
+    df = df.reset_index(drop=True)
     return df
 
 
@@ -127,7 +127,7 @@ def aggregate_duplicates(df, keys, sum_cols=[], first_cols=[], max_cols=[], min_
 
     # Resort the columns
     df = new_df[['N duplicates'] + first_cols + concat_cols + max_cols + min_cols + sum_cols]
-    df.reset_index(inplace=True)
+    df = df.reset_index()
     return df
 
 
@@ -318,27 +318,37 @@ def load_fragger_lqf_proteins(path, version, unique_cols, sum_cols=[], first_col
 # Generic
 #
 
+def test_missing_columns(df, cols):
+    for col in cols:
+        if col not in df.columns:
+            ui.error(f'Column <{col}> was not found in the input file.')
+            raise ValueError(f'The input file must contain a <{cols}> column. Please add to the input file.')
 
-def load_generic(path, unique_col, sum_cols=[], first_cols=[], max_cols=[], min_cols=[], concat_cols=[]):
-    # Load
+def remove_missing_column(df, cols):
+    cleaned_cols = []
+    for col in cols:
+        if col in df.columns:
+            cleaned_cols.append(col)
+        else:
+            ui.warning(f'Column <{col}> was not found in the input file. Continue anyways.')
+    return cleaned_cols
+
+
+def load_generic(path, unique_cols, sum_cols=[], first_cols=[], max_cols=[], min_cols=[], concat_cols=[]):
+    # Load and test
     df = pd.read_csv(path, sep='\t', low_memory=False)
-    # A unique column is a requirement for generic upload
-    if unique_col not in df.columns:
-        raise ValueError(f'The input file must contain a <{unique_col}> column. Please add to the input file.')
-    df = aggregate_duplicates(df, keys=[unique_col], sum_cols=sum_cols, first_cols=first_cols, max_cols=max_cols, min_cols=min_cols,
+    test_missing_columns(df, unique_cols) # A unique column is a requirement for generic upload
+
+    # Make robust against missingness
+    sum_cols = remove_missing_column(df, sum_cols)
+    first_cols = remove_missing_column(df, first_cols)
+    max_cols = remove_missing_column(df, max_cols)
+    min_cols = remove_missing_column(df, min_cols)
+    concat_cols = remove_missing_column(df, concat_cols)
+
+    # aggregate
+    df = aggregate_duplicates(df, keys=unique_cols, sum_cols=sum_cols, first_cols=first_cols, max_cols=max_cols, min_cols=min_cols,
                               concat_cols=concat_cols)
-    return df
-
-
-def load_generic_peptide_format(path):
-    # Load
-    df = pd.read_csv(path, sep='\t', low_memory=False)
-    return df
-
-
-def load_generic_protein_format(path):
-    # Load
-    df = pd.read_csv(path, sep='\t', low_memory=False)
     return df
 
 
@@ -354,7 +364,8 @@ def load(config):
     search_engine = config['Experiment'].get('search_engine', 'OTHER').upper()  # <MAXQUANT|DIANN|OTHER>
     search_engine_version = config['Experiment'].get('search_engine_version', '0.0.0')  # search engine version
     experiments = config['Experiment'].get('experiments')
-    ui.message(f' * Loading data file {path}.')
+    ui.message(f' * Loading data file: {path}.')
+    ui.message(f' * Parser mode: ({data_type}, {measurement_type}, {search_engine}).')
 
     # columns
     raw_cols = [f'Raw {e}' for e in experiments]
@@ -482,9 +493,28 @@ def load(config):
             else:
                 df['Name'] = df.index.values.copy()
 
+    elif (measurement_type == 'OTHER') and (search_engine == 'OTHER') and (data_type == 'PEPTIDE'):
+        unique_cols = ['Modified sequence']
+        first_cols = ['Genes', 'Proteins']
+        max_cols = ['Score']
+        df = load_generic(path, unique_cols=unique_cols, sum_cols=raw_cols, first_cols=first_cols, max_cols=max_cols)
+        if 'Name' not in df.columns:
+            if 'Genes' in df.columns:
+                df['Name'] = df['Genes']
+            else:
+                df['Name'] = df['Modified sequence']
+
+    elif (measurement_type == 'OTHER') and (search_engine == 'OTHER') and (data_type == 'PROTEIN'):
+        unique_cols = ['Genes', 'Proteins']
+        max_cols = ['Score']
+        sum_cols = raw_cols + ['Peptides']
+        df = load_generic(path, unique_cols=unique_cols, sum_cols=sum_cols, max_cols=max_cols)
+        if 'Name' not in df.columns:
+            df['Name'] = df['Genes']
+
     elif (measurement_type == 'OTHER') and (search_engine == 'OTHER') and (data_type == 'OTHER'):
-        unique_col = 'Name'
-        df = load_generic(path, unique_col=unique_col, sum_cols=raw_cols)
+        unique_cols = ['Name']
+        df = load_generic(path, unique_cols=unique_cols, sum_cols=raw_cols)
 
     else:
         msg = f'The combination of measurement_type = "{measurement_type}", data type = "{data_type}", and  search_engine = "{search_engine}" is currently not supported.'

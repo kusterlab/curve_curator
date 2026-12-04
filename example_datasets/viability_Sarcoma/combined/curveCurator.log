@@ -1,14 +1,29 @@
-2025-05-23 16:36:47,586 - INFO -  * Executing CurveCurator pipeline version 0.6.
-2025-05-23 16:36:47,586 - INFO -  * Reading parameter file of experiment.
-2025-05-23 16:36:47,633 - INFO -  * Loading data file ./ratio_data.txt.
-2025-05-23 16:36:47,790 - INFO -  * 24 curves were removed because of >4 missing value(s).
-2025-05-23 16:36:47,821 - INFO -  * 0 curves were removed because they had no valid control value(s).
-2025-05-23 16:36:47,837 - INFO -  * 219 ratios were clipped into the range [0.0, inf].
-2025-05-23 16:36:47,853 - INFO -  * Fit will use interpolation X values:
-2025-05-23 16:36:47,853 - INFO -    [-9.77, -9.77, -9.77, -9.53, -9.29, -9.29, -9.29, -9.06, -8.82, -8.82, -8.82, -8.58, -8.34, -8.34, -8.34, -8.1, -7.86, -7.86, -7.86, -7.62, -7.39, -7.39, -7.39, -7.15, -6.91, -6.91, -6.91, -6.67, -6.43, -6.43, -6.43, -6.19, -5.95, -5.95, -5.95, -5.72, -5.48, -5.48, -5.48, -5.24, -5.0, -5.0, -5.0]
-2025-05-23 16:36:47,853 - INFO -  * Fitting curves parameters by standard OLS with 5 cores:
-2025-05-23 16:37:35,793 - INFO -  * Fitting curves parameters done !
-2025-05-23 16:37:35,793 - INFO -  * Calculate Relevance Score and apply SAM user thresholds:
-2025-05-23 16:37:35,809 - INFO -    alpha=0.05, fc_lim=0.25, s0=0.1551
-2025-05-23 16:37:36,448 - INFO -  * Rendering interactive dashboard using svg backend ...
-2025-05-23 16:37:37,861 - INFO -  * Dashboard successfully rendered.
+2026-12-04 12:15:13,866 - INFO -  * Executing CurveCurator pipeline version 0.7.0.
+2026-12-04 12:15:13,866 - INFO -  * Reading parameter file of experiment.
+2026-12-04 12:15:13,867 - INFO -  * Loading data file: ./ratio_data.txt.
+2026-12-04 12:15:13,867 - INFO -  * Parser mode: (OTHER, OTHER, OTHER).
+2026-12-04 12:15:13,877 - INFO -  * 24 curves were removed because of >4 missing value(s).
+2026-12-04 12:15:13,880 - INFO -  * 0 curves were removed because they had no valid control value(s).
+2026-12-04 12:15:13,883 - INFO -  * 219 ratios were clipped into the range [0.0, inf].
+2026-12-04 12:15:13,884 - INFO -  * Fit will use interpolation X values:
+2026-12-04 12:15:13,884 - INFO -    [-9.77, -9.77, -9.77, -9.53, -9.29, -9.29, -9.29, -9.06, -8.82, -8.82, -8.82, -8.58, -8.34, -8.34, -8.34, -8.1, -7.86, -7.86, -7.86, -7.62, -7.39, -7.39, -7.39, -7.15, -6.91, -6.91, -6.91, -6.67, -6.43, -6.43, -6.43, -6.19, -5.95, -5.95, -5.95, -5.72, -5.48, -5.48, -5.48, -5.24, -5.0, -5.0, -5.0]
+2026-12-04 12:15:13,884 - INFO -  * Fitting curves parameters by standard OLS with 5 cores:
+2026-12-04 12:15:21,513 - INFO -  * Fitting curves parameters done !
+2026-12-04 12:15:21,513 - INFO -  * Calculate Relevance Score and apply SAM user thresholds:
+2026-12-04 12:15:21,513 - INFO -    alpha=0.05, fc_lim=0.25, s0=0.1551
+2026-12-04 12:15:21,522 - INFO -    down=1505, up=3, not=738 curves classified.
+2026-12-04 12:15:21,522 - INFO -  * Estimating noise distribution based on target curves.
+2026-12-04 12:15:21,552 - WARNING - [93m * Less then 10k decoys may result in inaccurate FDR estimations. Consider increasing the decoy_ratio parameter.[0m
+2026-12-04 12:15:21,552 - INFO -  * Simulating 2424 decoys based on target noise distribution:
+2026-12-04 12:15:21,596 - INFO -  * Decoy simulation done.
+2026-12-04 12:15:21,602 - INFO -  * 0 ratios were clipped into the range [0.0, inf].
+2026-12-04 12:15:21,603 - INFO -  * Fit will use interpolation X values:
+2026-12-04 12:15:21,603 - INFO -    [-9.77, -9.77, -9.77, -9.53, -9.29, -9.29, -9.29, -9.06, -8.82, -8.82, -8.82, -8.58, -8.34, -8.34, -8.34, -8.1, -7.86, -7.86, -7.86, -7.62, -7.39, -7.39, -7.39, -7.15, -6.91, -6.91, -6.91, -6.67, -6.43, -6.43, -6.43, -6.19, -5.95, -5.95, -5.95, -5.72, -5.48, -5.48, -5.48, -5.24, -5.0, -5.0, -5.0]
+2026-12-04 12:15:21,603 - INFO -  * Fitting decoy parameters by standard OLS with 5 cores:
+2026-12-04 12:15:28,849 - INFO -  * Fitting decoy parameters done !
+2026-12-04 12:15:28,849 - INFO -  * Calculate Relevance Score and apply SAM user thresholds:
+2026-12-04 12:15:28,849 - INFO -    alpha=0.05, fc_lim=0.25, s0=0.1551
+2026-12-04 12:15:28,857 - INFO -    down=0, up=0, not=2375 curves classified.
+2026-12-04 12:15:28,865 - INFO -  * Estimated FDR for given user threshold is: 0.0006627
+2026-12-04 12:15:29,105 - INFO -  * Rendering interactive dashboard using svg backend ...
+2026-12-04 12:15:29,289 - INFO -  * Dashboard successfully rendered.

@@ -1,8 +1,15 @@
+CurveCurator offers a nice API to fit and evaluate dose-response curves in your scripts. In the jupyter notebooks above, you can find examples of how to use CurveCurator as a package:
+
+- [Example for fitting a model](example_api_usage/Fit%20a%20dose-response%20model.ipynb)
+- [Example for plotting a model](example_api_usage/Manual%20curve%20plotting%20from%20pipeline%20output.ipynb)
+
+We try to make the API better in the future. If you have questions or feature requests, please open a GitHub issue.
+Below, we provide an incomplete list of functions that you may find useful.
+
 # API
 
-CurveCurator offers a nice API to fit and evaluated dose-response curves.
 
-### Import CurveCurator as package: 
+### Import CurveCurator as package:
 
 ```python
 import curve_curator
@@ -49,7 +56,7 @@ from curve_curator import thresholding
 
 thresholding.get_s0(fc_lim, alpha, dfn, dfd, loc=0, scale=1, two_sided=False)
 thresholding.get_fclim(s0, alpha, dfn, dfd, loc=0, scale=1, two_sided=False)
-thresholding.map_fc_to_pvalue_cutoff(x, alpha, s0, dfn, dfd, loc=0, scale=1, two_sided=False)
+thresholding.map_fc_to_pvalue_cutoff(x, alpha, fc_lim, dfn, dfd, loc=0, scale=1, two_sided=False)
 thresholding.correct_pvalues(pvalues, alpha=0.01, method='fdr_bh')
 thresholding.sam_correction(f_values, curve_fold_change, s0)
 thresholding.calculate_qvalue(df, sort_cols, sort_ascendings, decoy_col, q_col_name='Curve q-value')

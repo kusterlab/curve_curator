@@ -1,7 +1,7 @@
 # dashboard.py
 # Data analysis platform based on interactive Bokeh plots with HTML/JS output.
 #
-# Florian P. Bayer - 2025
+# Florian P. Bayer - 2026
 #
 
 import numpy as np
@@ -353,7 +353,7 @@ def get_js_visibility_toggle_code():
 
         // Function to compute the product of p1 and p2
         function is_within_limits(value, limit) {
-            return (value >= limit[0]) && (value <= limit[1]);
+            return ((value >= limit[0]) && (value <= limit[1])) || isNaN(value);
         }
 
         // Select data to show
@@ -661,9 +661,8 @@ def dashboard(df, title, out_path, drug_doses, drug_unit, cols_ratio, model, f_s
     fc_lim = f_statistic_params['fc_lim']
     alpha = f_statistic_params['alpha']
     two_sided = f_statistic_params['two_sided']
-    s0 = thresholding.get_s0(fc_lim=fc_lim, alpha=alpha, dfn=dfn, dfd=dfd, two_sided=two_sided) if f_statistic_params['mtc_method'] == 'sam' else 0.0
-    x_cutoff = pd.Series(get_exponential_limited_space(start=2*volcano_params['x_range'][0], end=2*volcano_params['x_range'][1], inf_limit=fc_lim, num=2000))
-    y_cutoff = thresholding.map_fc_to_pvalue_cutoff(x_cutoff, alpha=alpha, s0=s0, dfn=dfn, dfd=dfd)
+    x_cutoff = get_exponential_limited_space(start=2*volcano_params['x_range'][0], end=2*volcano_params['x_range'][1], inf_limit=fc_lim, num=2000)
+    y_cutoff = thresholding.map_fc_to_pvalue_cutoff(x_cutoff, alpha=alpha, fc_lim=fc_lim, dfn=dfn, dfd=dfd, two_sided=two_sided)
     threshold_v0 = ColumnDataSource({'x': x_cutoff, 'y': y_cutoff})
 
     # Calculate the volcano thresholds for corrected p-value

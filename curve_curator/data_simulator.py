@@ -1,19 +1,17 @@
 # data_simulator.py
 # Simulates random curves given the H0 is True meaning that x & y are independent.
 #
-# Florian P. Bayer - 2025
+# Florian P. Bayer - 2026
 #
 
 import numpy as np
 import pandas as pd
 from scipy import stats
+import tqdm
 
 from . import user_interface as ui
 from . import toolbox as tool
 from .models import LogisticModel
-
-from tqdm.autonotebook import tqdm
-tqdm.pandas()
 
 
 # The intrinsic variance models. Estimated from decryptM data.
@@ -44,7 +42,7 @@ def simulate_h0_dataset(cols, n_curves):
 
     # Sample observations for each curve which is y_i = 1 * Error ~ N(1, sts)
     values = np.full((n_curves, n_doses), np.nan)
-    for i, s in tqdm(enumerate(df['STD']), total=n_curves):
+    for i, s in tqdm.tqdm(enumerate(df['STD']), total=n_curves):
         values[i, :] = stats.norm.rvs(loc=1, scale=s, size=n_doses)
     df[cols] = values
 
@@ -117,7 +115,7 @@ def simulate_decoys(n_decoys, cols, empirical_noise):
 
     # Sample decoy curves which is y_i = 1 * Error ~ N(1, noise)
     decoys = np.full((n_decoys, n_doses), np.nan, dtype=float)
-    for i, noise in tqdm(enumerate(sampled_noise), total=n_decoys):
+    for i, noise in tqdm.tqdm(enumerate(sampled_noise), total=n_decoys):
         decoy_noise = min_noise
         while decoy_noise <= min_noise:
             decoy = stats.norm.rvs(loc=1, scale=noise, size=n_doses)
@@ -132,7 +130,7 @@ def simulate_decoys(n_decoys, cols, empirical_noise):
 
     # Clip Values to be in a good range
     decoys_df = decoys_df.clip(lower=1/1000, upper=1000)
-    decoys_df.reset_index(inplace=True)
+    decoys_df = decoys_df.reset_index()
     return decoys_df
 
 
@@ -143,13 +141,15 @@ def sample(config, n):
     experiments = np.array(config['Experiment']['experiments'])
     cols = [f'Raw {e}' for e in experiments]
 
-    # Simulate curves
+    # Simulate random curves
     ui.message(f' * Simulating {n} random curves:')
     df = simulate_h0_dataset(cols, n)
-
-    # Save files
-    df.to_csv(config['Paths']['input_file'], sep='\t')
     ui.message(f' * Simulation done.')
+
+    # Add 'random' to name ID to indicate a random curve
+    df.index = 'random ' + df.index.astype('str')
+    df = df.reset_index()
+    return df
 
 
 def get_decoys(df, config):

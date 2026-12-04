@@ -1,3 +1,9 @@
+v0.7.0
+- Improve the stability of multithreaded curve fitting (#46)
+- Improve the documentation (#48)
+- Improve the distribution of CurveCurator and loose versioning of dependencies (#49, #50)
+- Minor improvements and fixes
+
 v0.6.0
 - Improve the dashboard (#30, #32, #36, #41)
 - Improve UI with toml parsing, automatic issue detection, and better batch file logic (#44)

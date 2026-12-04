@@ -54,11 +54,11 @@ jobs:
     steps:
     - name: Download artifacts
       uses: actions/download-artifact@v8
-    - run : |
-        ls -R
-        mv -v */*.whl .
-        mv -v */*.tar.gz .
-        rmdir ubuntu-*
+      with:
+        path: .
+        merge-multiple: true
+    - name: List downloaded packages
+      run: ls -R
     - name: Publish to TestPyPI
       uses: pypa/gh-action-pypi-publish@v1.5.0
       with:

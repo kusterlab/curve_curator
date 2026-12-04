@@ -432,6 +432,9 @@ def apply_significance_thresholds(df, config):
         df['Curve Log P_Value adjusted'] = -np.log10(df['Curve P_Value adjusted'])
         df = define_regulated_curves(df, 'Curve Log P_Value adjusted', log_alpha, fc_lim, not_rmse_limit, not_p_limit, quality_min, pEC50_filter)
 
+    # Report results and return df
+    counts_df = df['Curve Regulation'].value_counts()
+    ui.message(f'   down={counts_df.get('down', 0)}, up={counts_df.get('up', 0)}, not={counts_df.get('not', 0)} curves classified.', end='\n')
     return df
 
 
